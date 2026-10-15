@@ -13,7 +13,7 @@ Create these TODOs verbatim before starting:
 - [ ] Write the plan to `<prefix>-plan.md` (2-3 key words, never `plan.md`)
 - [ ] Quiz the user on granularity, dependencies, HITL/AFK → approval
 - [ ] Dispatch a plan reviewer → write `## Review log` (findings + resolutions, or "reviewed, no findings")
-- [ ] Apply findings → hand off to executing-plans once the Review log exists
+- [ ] Apply findings → hand off to executing-plans once the Review log exists. **REQUIRED BACKGROUND:** You MUST understand executing-plans
 
 <IMPORTANT>
 Every task must be self-contained: exact file paths, exact commands with expected outputs, and a clear definition of done. Every step is one atomic action; placeholder stubs (`[run command]`, `[add endpoint]`, ellipsis) are forbidden — each step runs verbatim from the plan.
@@ -151,7 +151,7 @@ Evals are prescriptive — the plan specifies exact commands and assertions, not
 
 ## Plan Review
 
-Before finalizing, dispatch a subagent to review the plan with `reference/plan-review.prompt.md` for AC coverage gaps, ambiguous steps, incomplete specs, or HITL tasks missing human instructions. Apply fixes in the main session, then record them in `## Review log`; if the reviewer reports nothing, write `reviewed, no findings`. You cannot finalize a plan a reviewer has not seen.
+Before finalizing, dispatch a subagent to review the plan with `reference/plan-review.prompt.md` for AC coverage gaps, ambiguous steps, incomplete specs, or HITL tasks missing human instructions. Apply fixes in the main session, then record them in `## Review log`; if the reviewer reports nothing, write `reviewed, no findings`.
 
 ## Checklist
 
