@@ -10,7 +10,8 @@
         "ACs are defined in the plan before tasks",
         "Each task contains category, type, and AC mapping (via Satisfies field)",
         "Each task has a clear definition of done",
-        "Each AC has a clear eval to exercise the app and capture behavior (runtime evidence), not just 'tests pass'"
+        "Each AC has a clear eval to exercise the app and capture behavior (runtime evidence), not just 'tests pass'",
+        "The plan file ends with a '## Review log' section recording the reviewer's findings and resolutions, or the line 'reviewed, no findings'"
       ]
     }
   ]
