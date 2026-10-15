@@ -158,6 +158,7 @@ Agents pay for every token in a skill. Optimize ruthlessly.
 
 - **Clear steps**: Break complex operations into sequential steps. Number them.
 - **Checklists**: For multi-step workflows, provide a checklist agents can copy and track (`- [ ] Step 1: ...`).
+- **Evidence-backed TODO blocks**: For multi-step workflows, open the skill with a checklist the agent creates before it has a reason to skip a step. Each item names the artifact that proves it, so a tick is only faithful when the artifact exists — a ticked TODO with no artifact is unfaithful. Prefer this over prose advice for a step agents routinely skip.
 - **Validation loops**: Include "run → check → fix → repeat" cycles for quality-critical tasks.
 - **Degrees of freedom**: Match specificity to task fragility. Narrow bridge (exact instructions) for fragile operations like database migrations; open field (general direction) for analysis or creative work where context determines approach.
 
