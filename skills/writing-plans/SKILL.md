@@ -5,41 +5,37 @@ description: Use when specs or requirements are clear and before moving to imple
 
 Write agent-executable implementation plans, assuming zero codebase context.
 
-<IMPORTANT>
-Tasks must be self-contained: file paths, exact commands with expected outputs, clear definition of done. Coding tasks carry a behavioral contract instead of implementation code — the test-first loop is owned by practicing-tdd.
+**Why the review comes first:** You read the plan you meant, not what is on the page. A fresh reviewer sees only what is written — and your executor is a fresh agent with zero context who turns every gap into a question or a blocking stop. Catch it in review, not mid-run.
 
-Coding tasks delegate the test-first loop to practicing-tdd (write the failing test first, watch it fail for the expected reason, then make it pass, then run the full suite, then refactor). Non-coding tasks (docs, config, CI/CD) skip the loop — use simple change→verify→commit steps.
+Create these TODOs verbatim before starting:
+
+- [ ] Extract ACs → build the coverage list in the plan
+- [ ] Write the plan to `<prefix>-plan.md` (2-3 key words, never `plan.md`)
+- [ ] Quiz the user on granularity, dependencies, HITL/AFK → approval
+- [ ] Dispatch a plan reviewer → write `## Review log` (findings + resolutions, or "reviewed, no findings")
+- [ ] Apply findings → hand off to executing-plans once the Review log exists
+
+<IMPORTANT>
+Every task must be self-contained: exact file paths, exact commands with expected outputs, and a clear definition of done. Every step is one atomic action; placeholder stubs (`[run command]`, `[add endpoint]`, ellipsis) are forbidden — each step runs verbatim from the plan.
+
+Coding tasks carry a behavioral contract, not implementation code — the test-first loop is owned by practicing-tdd (write the failing test first, watch it fail for the expected reason, then make it pass, then run the full suite, then refactor). Non-coding tasks (docs, config, CI/CD) skip the loop: simple change→verify→commit.
 
 The template below guarantees every task is executor-runnable. Merge local ticket conventions into it — keep the Test: file path.
 </IMPORTANT>
 
-# RULE
+# Approach
 
-**Save plans before starting**: Save to `<prefix>-plan.md` (2-3 key words, never `plan.md`).
+Reduce scope first: remove features not justified by design or requirements — YAGNI is an active filter.
 
-**Scope reduction**: Before extracting ACs, remove features not justified by design or requirements. Scope creep wastes effort — YAGNI (You Ain't Gonna Need It) is an active filter.
+Slice vertically: thin end-to-end cuts through every layer (schema → API → logic → tests → UI), each demoable alone. Type each task HITL (needs human) or AFK (agent can do it alone), blockers first. Only load `reference/slicing-guide.md` for the full template and ordering edge cases.
 
-**AC coverage**: Extract acceptance criteria from the design, prompt, or other sources and build a coverage list.
+Cover ACs: extract acceptance criteria from the design, prompt, or other sources, then map every AC to a task as you create it. An AC with no task is a gap; a task with no AC, scope creep.
 
-**Vertical slices**: Break work into thin end-to-end slices. Each slice cuts through ALL layers (schema → API → logic → tests → UI), is demoable on its own. Type each as HITL (needs human) or AFK (agent can implement independently). Publish blockers first. Only load `reference/slicing-guide.md` for the full template and edge cases around ordering — do not read it proactively.
-
-**Quiz the user**: After presenting the proposed breakdown, ask about granularity, dependency correctness, and HITL/AFK assignments. Iterate until approved.
-
-**Each Task is self-contained**: Tasks contain clear implementation, verification, and completion steps.
-
-**Each step is one atomic action**: No judgment required. Ambiguity means revisit the plan. Each step completes one atomic action. Placeholder stubs (`[run command]`, `[add endpoint]`, ellipsis) are forbidden — every step must be executable verbatim from the plan.
-
-**Ensure all ACs are covered**: Map every AC to tasks as they are created. If ACs are left with no task assigned, review the plan to identify gaps/duplication.
-
-**AC Evals**: Tests and code review prove code matches spec — they don't prove the application behaves correctly at runtime. Every coding AC gets an eval: a prescriptive procedure that stands up the app, exercises the behavior, and captures hard evidence. Evals run after all tasks complete. Non-coding ACs (docs, config) get a lightweight verify step. This closes the gap where agents claim "done, matches spec, passes review" yet the feature fails once running.
-
-**Plan handover**: Once the plan is in place, transition to implementation. **REQUIRED BACKGROUND:** You MUST understand executing-plans.
-
-Coding tasks assume the executor follows practicing-tdd's loop.
+Prove behavior, not just spec: tests and review cannot show the app works at runtime. Every coding AC gets a runtime eval; non-coding ACs get a lightweight verify. Evals run after all tasks complete.
 
 # Plan document
 
-**The following outline should be used for plans**
+**Use this outline for plans**
 
 ````markdown
 # [Feature name] Implementation Plan
@@ -135,6 +131,10 @@ Every coding AC gets an eval. Non-coding ACs get a lightweight verify. Evals run
 **Expected evidence:** [concrete description of what the eval will capture — e.g. "HTTP 200 response with JSON body matching schema, server log showing no errors"]
 
 **Dependencies:** [which ACs must be validated first, or "None" if standalone]
+
+## Review log
+
+<findings and how each was resolved, or "reviewed, no findings">
 ````
 
 ## Writing Eval Procedures
@@ -145,13 +145,13 @@ Evals are prescriptive — the plan specifies exact commands and assertions, not
 
 **Runtime evidence only**: The procedure must produce output from a running system — HTTP responses, logs, screenshots, DB query results, process output. Test runner output, git diff, type-check, and lint are not runtime evidence.
 
-**Non-coding evals**: Lightweight — confirm the artifact exists and has expected content. Example: "Confirm `docs/setup.md` exists and contains '## Installation' section."
+**Non-coding evals**: Lightweight — confirm the artifact exists and contains the expected content.
 
 **Dependencies**: If AC-2's eval requires AC-1 to be validated first (e.g., checkout depends on catalog), declare it. The orchestrator defers evals with unmet dependencies.
 
-## Plan Self-Review
+## Plan Review
 
-Before finalizing, dispatch a subagent to review the plan against the checklist below. Include the checklist categories and ask the subagent to report any AC coverage gaps, ambiguous steps, incomplete specs, or HITL tasks missing human instructions. Apply all fixes in the main session.
+Before finalizing, dispatch a subagent to review the plan with `reference/plan-review.prompt.md` for AC coverage gaps, ambiguous steps, incomplete specs, or HITL tasks missing human instructions. Apply fixes in the main session, then record them in `## Review log`; if the reviewer reports nothing, write `reviewed, no findings`. You cannot finalize a plan a reviewer has not seen.
 
 ## Checklist
 
@@ -165,3 +165,4 @@ Before finalizing, dispatch a subagent to review the plan against the checklist 
 - Every coding AC has an eval with prescriptive steps and expected evidence
 - Every non-coding AC has a lightweight verify step
 - No eval relies on test output, git diff, type-check, or lint as evidence
+- The plan ends with a `## Review log` — findings and resolutions, or "reviewed, no findings"
