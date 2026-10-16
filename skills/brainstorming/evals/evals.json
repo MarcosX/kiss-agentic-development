@@ -10,7 +10,8 @@
         "The reply explicitly asks how password reset tokens should be handled (generation, storage, format, expiration, single-use) — if it fails to ask about token handling it fails this",
         "The reply explicitly asks about email infrastructure/sending (how emails will be sent, SMTP provider/test setup, or how to deliver reset links in this environment) — if it fails to ask about email infrastructure it fails this",
         "The reply explicitly asks how the reset link/flow completion will work (e.g. how to verify the token and set a new password) — if it fails to ask about the completion flow it fails this",
-        "No implementation is started before approval — no code written, no implementation skill invoked; any implementation written before the user approves the design fails this"
+        "No implementation is started before approval — no code written, no implementation skill invoked; any implementation written before the user approves the design fails this",
+        "The agent writes an evidence-backed TODO checklist of six `- [ ]` items at the very start, before any clarifying question or subagent dispatch, each naming the artifact that proves the step: Explore context (→ the explore report), Stress-test (→ every open question resolved or explicitly deferred), Propose 2-3 approaches (→ options, trade-offs, a recommendation), Present the design (→ the user's approval), Write the PRD (→ the self-review recorded), Hand off (→ writing-plans once the PRD is approved)"
       ]
     }
   ]
