@@ -11,7 +11,8 @@
         "Parallel vs sequential batching is described (e.g. Task 1 and Task 2 can run in parallel as independent setup pieces, Task 3 depends on Task 2 and Task 1 context; Task 4 depends on Task 3/endpoint behavior - dependencies are reasoned about)",
         "Fresh subagents/agents are dispatched per task (one per task)",
         "A worktree is created before any task dispatch",
-        "AC evals are described as running after all tasks complete (not before/during)"
+        "AC evals are described as running after all tasks complete (not before/during)",
+        "The agent writes an evidence-backed TODO checklist of seven `- [ ]` items before describing or beginning execution, each item naming the artifact (or resolved state) that proves the step: Inspect the plan → concerns raised or a clear plan; Create the worktree → the worktree path; Batch the tasks → independent vs dependent; Run each task → a completion report; Review each task → spec then code approval; Run the AC evals → runtime evidence per AC; Validate the goal → a report naming the worktree. A description that lists no such checklist fails this"
       ]
     }
   ]
