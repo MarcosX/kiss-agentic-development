@@ -13,7 +13,16 @@ Every project goes through this process. A todo list, a single-function utility,
 
 ## Workflow
 
-Create TODOs to track each step. Complete them in order.
+Create these TODOs verbatim before starting:
+
+- [ ] Explore context → the explore report
+- [ ] Stress-test → every open question resolved or explicitly deferred
+- [ ] Propose 2-3 approaches → options, trade-offs, a recommendation
+- [ ] Present the design → the user's approval
+- [ ] Write the PRD → the self-review recorded
+- [ ] Hand off → writing-plans once the PRD is approved. **REQUIRED BACKGROUND:** You MUST understand writing-plans
+
+Complete them in order.
 
 1. **Explore context** — dispatch an explore subagent using `reference/explore-context.prompt.md`. Paste the project domain/goal into the template. The subagent returns structured context covering domain language, relevant changes, file structure, patterns, and references. Note domain language conflicts and relevant patterns. Targeted file reads are still fine for specific questions the report raises.
 
@@ -36,18 +45,8 @@ Create TODOs to track each step. Complete them in order.
 5. **Write PRD** — use `reference/prd-template.md` (problem statement, solution, user stories, implementation decisions, testing decisions, out of scope, further notes). Adopt the anti-stale principle — avoid file paths and code snippets. Exception: prototype-produced decision-rich snippets (state machines, schemas, type shapes) can be inlined. Do NOT commit PRD documents to git.
 
    After writing:
-   1. **Spec self-review**: dispatch a subagent to scan for placeholders (TBD/TODO), contradictions, ambiguity, and scope bloat. Apply fixes in the main session. Skip if spec is under 50 lines.
+   1. **Spec self-review**: dispatch a subagent to scan for placeholders (TBD/TODO), contradictions, ambiguity, and scope bloat. Apply fixes in the main session. Record the outcome in the PRD's `## Self-review` section — findings, `no findings`, or `skipped (under 50 lines)`.
    2. **User review gate**: ask the user to review and approve before proceeding.
    3. **Create implementation plan**: after approval, invoke `writing-plans`.
 
-**Terminal state**: `writing-plans` is the ONLY skill to invoke after brainstorming. Do NOT invoke any implementation skill (e.g. `executing-plans`) from within this skill.
-
-## Exit Gate
-
-Before presenting the design or moving to writing-plans, check each box:
-
-- [ ] Context explored — subagent report read, domain language cross-referenced
-- [ ] Understanding stress-tested — clarifying questions asked, one at a time
-- [ ] 2-3 approaches presented with trade-offs and a recommendation
-- [ ] User approved the design — no implementation before approval
-- [ ] PRD written and approved; writing-plans is the only next skill
+**Terminal state**: invoke only `writing-plans` — never an implementation skill (e.g. `executing-plans`).
