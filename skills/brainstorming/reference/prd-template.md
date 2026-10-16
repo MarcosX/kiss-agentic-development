@@ -42,3 +42,7 @@ What is deliberately not covered by this design, and why — deferred, rejected,
 ## Further Notes
 
 Any additional context or considerations. Acceptance criteria are not written in the PRD — they are derived during plan writing from the user stories and decisions above.
+
+## Self-review
+
+The spec self-review outcome: the subagent's findings and how each was resolved, `no findings` if the scan came back clean, or `skipped (under 50 lines)`. The section always exists, so a skipped review is visible rather than silent.
