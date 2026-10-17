@@ -159,6 +159,7 @@ Agents pay for every token in a skill. Optimize ruthlessly.
 - **Clear steps**: Break complex operations into sequential steps. Number them.
 - **Checklists**: For multi-step workflows, provide a checklist agents can copy and track (`- [ ] Step 1: ...`).
 - **Evidence-backed TODO blocks**: For multi-step workflows, open the skill with a checklist the agent creates before it has a reason to skip a step. Each item names the artifact that proves it, so a tick is only faithful when the artifact exists — a ticked TODO with no artifact is unfaithful. Prefer this over prose advice for a step agents routinely skip.
+- **Except when the flow already names its proofs**: A skill whose steps already name their proving artifacts in prose needs no block — `practicing-tdd` is the reference. A block placed beside an existing prose loop restates it and pays its tokens twice. Fold an action list into the block; leave a self-proving flow alone.
 - **Validation loops**: Include "run → check → fix → repeat" cycles for quality-critical tasks.
 - **Degrees of freedom**: Match specificity to task fragility. Narrow bridge (exact instructions) for fragile operations like database migrations; open field (general direction) for analysis or creative work where context determines approach.
 
@@ -208,6 +209,8 @@ When modifying a skill, follow this ladder to minimize eval cost. Start at level
 4. **New eval** — introduce a new eval entry. Requires explicit justification: explain why levels 0-3 cannot cover the behavior, and get user approval before writing it
 
 Evals are expensive to run. Every new eval multiplies cost across all future runs. Default to the lowest level that provides adequate coverage.
+
+Write expectations as observable behavior, never as formatting or undefined terms. A literal like `- [ ]` (the agent may render `- [x]`), or an undefined term such as "review axis", leaves the grader to adjudicate and two graders then disagree on comparable output. Say what to observe instead — e.g. "six checkbox items, each naming its artifact".
 
 ## Versioning
 

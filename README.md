@@ -42,6 +42,8 @@ This framework throws out the multi-agent playbook. No swarms, no role-specific 
 
 Most skills provide list of guidelines that agents can rationalize around or misinterpret, especially on less capable models. **KISS skills provide a tight workflow**, with clear reasoning and a workflow the agent must follow.
 
+Skills that drive a workflow open with a checklist whose items name the artifact that proves them, so a step is only ticked once the evidence exists. Where a flow already names its own proof, no list is needed.
+
 Another commong issue is that most skill are written for humans, not agents — verbose prose, token-heavy tables, and diagrams that cost context without adding signal. **KISS skills follow an agent-first authoring pattern**: flat structure, clear reasoning over bare imperatives, no visual formatting that wastes tokens.
 
 **Each skill is validated against behavioral test scenarios** (see `skills/<name>/evals/evals.json`) that verify the skill produces the intended agent behavior — not just that keywords are present.
