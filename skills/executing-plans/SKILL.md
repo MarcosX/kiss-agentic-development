@@ -3,21 +3,21 @@ name: executing-plans
 description: Use when executing implementation plans with independent tasks in the current session.
 ---
 
-Execute the plan by dispatching fresh subagents per task, then run spec compliance and code quality reviews after completion.
+Execute the plan: a fresh subagent per task, then spec and code reviews.
 
-**Why subagents:** You delegate tasks to specialized agents with isolated context. They never inherit your session's context — you construct what they need, preserving your own context for coordination.
-
-**Core principle:** Fresh subagent per task + two-stage review (spec, quality) + AC evals = high quality, fast iteration
+**Why subagents:** They get isolated context and never inherit yours — you construct what they need, preserving your context for coordination.
 
 **Continuous execution:** Do not pause to check in with your human partner between tasks. Execute all tasks from the plan without stopping. The only reasons to stop are: BLOCKED status you cannot resolve, ambiguity that genuinely prevents progress, or all tasks complete. "Should I continue?" prompts and progress summaries waste their time — they asked you to execute the plan, so execute it.
 
-<IMPORTANT>
-Development should happen in isolation and using fresh subagents for each task.
+Create these TODOs verbatim before starting:
 
-Before making changes, follow the Worktree Lifecycle steps in the RULE section.
-
-ALWAYS inspect agent completion report, to ensure implementation met task specification, and code, to ensure quality concerns are addressed early.
-</IMPORTANT>
+- [ ] Inspect the plan → concerns raised, or a clear plan
+- [ ] Create the worktree → `.worktrees/<slug>` on `plan/<slug>`
+- [ ] Batch the tasks → independent vs dependent
+- [ ] Run each task → a completion report
+- [ ] Review each task → spec, then code approval
+- [ ] Run the AC evals → runtime evidence per AC
+- [ ] Validate the goal → a report naming the worktree
 
 # RULE
 
@@ -43,7 +43,7 @@ After all tasks and AC evals complete, report the worktree path to the user. Do 
 
 For each batch, follow the fan-out/fan-in pattern:
 
-1. **Extract tasks**: Read the plan once and extract all tasks in this batch with full text and context. Save to TodoWrite.
+1. **Extract tasks**: Read the plan once and extract all tasks in this batch with full text and context.
 
 2. **Fan-out (parallel dispatch)**: Dispatch ALL tasks in the batch simultaneously, each as a fresh subagent using `reference/dispatch-agent.prompt.md` with the full task text pasted in. Do not make subagents read the plan file.
 
@@ -55,9 +55,8 @@ For each batch, follow the fan-out/fan-in pattern:
         spec compliance using `reference/spec-review.prompt.md`. Then notify user
         with: (1) spec review results for completed tasks, (2) blocked task + reason,
         (3) tasks held back. Do not skip spec review just because a later task is blocked.
-   b. Verify completion using `reference/spec-review.prompt.md` and `reference/code-review.prompt.md` — spec compliance first, then code quality.
+   b. Inspect the completion report, then verify using `reference/spec-review.prompt.md` and `reference/code-review.prompt.md` — spec compliance first, then code quality.
    c. Run review loops if issues found — fix, re-review, repeat until approved
-   d. Mark task complete in TodoWrite
 
 Proceed to the next batch. After all batches complete, go to **AC Evals**.
 
