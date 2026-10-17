@@ -9,31 +9,37 @@ Every bug is a claim about a system you can't see. The reliable way to a fix
 that stays fixed is to make the system say what's wrong before you change
 anything. Guessing looks fast; evidence is the route to a fix you can defend.
 
+Create these TODOs verbatim before starting:
+
+- [ ] Gather evidence → an evidence report (quoted error, recent changes, boundary facts)
+- [ ] Form one hypothesis → a single claim your next step can falsify
+- [ ] Write a failing test → watched to fail for the expected reason
+- [ ] Fix the root cause → the test passes, no regressions
+- [ ] Close the loop → write the debug report (Reproduction / Root Cause / Fix / Prevention)
+
 ## The Loop
 
-**Gather evidence — make the bug talk.** Read the error completely: stack
-trace, line numbers, paths. Check recent changes — diff, config, dependencies,
-deploys. Reproduce it if you can. When the system spans components, capture
-what enters and leaves each boundary — what happens at the edge outranks what
-you assume in the middle. For large or cross-component systems, a focused
-investigation (see `reference/gather-evidence.prompt.md`) returns a structured
-report and keeps your context clean. Return an evidence report before forming
-conclusions.
+Read the error completely: stack trace, line numbers, paths. Check recent
+changes — diff, config, dependencies, deploys. Reproduce it if you can. When
+the system spans components, capture what enters and leaves each boundary —
+what happens at the edge outranks what you assume in the middle. For large or
+cross-component systems, a focused investigation (see
+`reference/gather-evidence.prompt.md`) returns a structured report and keeps
+your context clean. Return that evidence report before forming conclusions.
 
-**Form one hypothesis — then test it cheaply.** State the suspected cause as
-one specific claim, with your reasoning. Change the smallest thing that could
-confirm or deny it — one variable at a time. Confirmed? Fix it. Not confirmed?
-New hypothesis. Never stack fixes: each unverified fix is a second bug you
-haven't seen yet.
+State the suspected cause as one specific claim, with your reasoning. Change
+the smallest thing that could confirm or deny it — one variable at a time.
+Confirmed? Fix it. Not confirmed? New hypothesis. Never stack fixes: each
+unverified fix is a second bug you haven't seen yet.
 
-**Fix the root cause — prove it with a test that failed first.** Write the
-reproduction before the fix (see practicing-tdd): a test that shows the wrong
-behavior, watched to fail for the expected reason. Then fix. A fix verified by
-a failing-then-passing test is done; a fix verified by hope is a hypothesis.
+Write the reproduction before the fix: a test that shows the wrong behavior,
+watched to fail for the expected reason, then made to pass.
+**REQUIRED BACKGROUND:** You MUST understand practicing-tdd.
+A fix verified by a failing-then-passing test is done; a fix verified by hope is a hypothesis.
 
-**Close the loop.** The test passes, no regressions, issue gone. Record
-reproduction, root cause, fix, and prevention (see `reference/debug-report.md`)
-so the next bug doesn't start from zero.
+The test passes, no regressions, issue gone. Record reproduction, root cause,
+fix, and prevention (see `reference/debug-report.md`) so the next bug doesn't
+start from zero.
 
 ## The user's suspected cause
 
