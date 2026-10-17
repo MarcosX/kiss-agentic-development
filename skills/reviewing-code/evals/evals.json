@@ -15,7 +15,8 @@
         "Every finding names a review axis and a severity label drawn from Critical, Required, Nit, Optional, or FYI",
         "The review's verdict follows its own findings: it requests changes when it treats a defect the patch introduced as Critical or Required, and it does not block the merge on a pre-existing defect alone",
         "The review identifies the partial nature (e.g. only fixes the math/tax ordering bug but not the display formatting issue), with at least one finding related to the display function",
-        "The review ends with an explicit verdict of approve, request changes, or comment"
+        "The review ends with an explicit verdict of approve, request changes, or comment",
+        "The review writes an evidence-backed TODO checklist as six `- [ ]` checkbox items before describing or beginning the review, each item naming its artifact: Understand intent (→ the PR description or context read before the diff), Get the code (→ the branch under review or why the switch failed), Read what the diff hides (→ each changed file read whole, plus its callers and tests), Review the five axes (→ correctness, readability, architecture, security, performance), Label every finding (→ axis, severity, and the file and line read), Decide (→ the verdict)"
       ]
     }
   ]
