@@ -40,8 +40,9 @@ _Avoid_: strict vs lenient, hard vs soft
 **Evidence-backed TODO block**:
 A checklist a skill opens with, each item naming the artifact that proves it. A tick is faithful
 only when the artifact exists, so the block turns a discipline into an observable completion bar.
-A skill whose steps already name their proofs in prose needs none.
-_Avoid_: checklist, todo list (any list is a checklist; only this one carries proof)
+A skill whose steps already name their proofs in prose needs none. The rendered form is the
+harness's choice — checkbox items, a TODO tool, a tracking file, or an action-item list;
+the term covers any of them.
 
 **Decoy**:
 An element in a fixture or prompt that makes the wrong path the easy read, so a naive agent

@@ -9,15 +9,15 @@ Execute the plan: a fresh subagent per task, then spec and code reviews.
 
 **Continuous execution:** Do not pause to check in with your human partner between tasks. Execute all tasks from the plan without stopping. The only reasons to stop are: BLOCKED status you cannot resolve, ambiguity that genuinely prevents progress, or all tasks complete. "Should I continue?" prompts and progress summaries waste their time — they asked you to execute the plan, so execute it.
 
-Create these TODOs verbatim before starting:
+Track these steps before starting — in whatever form the harness provides (a TODO tool, a project TODO file, or a plain action-item list). Each step names the artifact that proves it.
 
-- [ ] Inspect the plan → concerns raised, or a clear plan
-- [ ] Create the worktree → `.worktrees/<slug>` on `plan/<slug>`
-- [ ] Batch the tasks → independent vs dependent
-- [ ] Run each task → a completion report
-- [ ] Review each task → spec, then code approval
-- [ ] Run the AC evals → runtime evidence per AC
-- [ ] Validate the goal → a report naming the worktree
+- Inspect the plan → concerns raised, or a clear plan
+- Create the worktree → `.worktrees/<slug>` on `plan/<slug>`
+- Batch the tasks → independent vs dependent
+- Run each task → a completion report
+- Review each task → spec, then code approval
+- Run the AC evals → runtime evidence per AC
+- Validate the goal → a report naming the worktree
 
 # RULE
 

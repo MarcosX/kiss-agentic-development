@@ -13,14 +13,14 @@ Every project goes through this process. A todo list, a single-function utility,
 
 ## Workflow
 
-Create these TODOs verbatim before starting:
+Track these steps before starting — in whatever form the harness provides (a TODO tool, a project TODO file, or a plain action-item list). Each step names the artifact that proves it.
 
-- [ ] Explore context → the explore report
-- [ ] Stress-test → every open question resolved or explicitly deferred
-- [ ] Propose 2-3 approaches → options, trade-offs, a recommendation
-- [ ] Present the design → the user's approval
-- [ ] Write the PRD → the self-review recorded
-- [ ] Hand off → writing-plans once the PRD is approved. **REQUIRED BACKGROUND:** You MUST understand writing-plans
+- Explore context → the explore report
+- Stress-test → every open question resolved or explicitly deferred
+- Propose 2-3 approaches → options, trade-offs, a recommendation
+- Present the design → the user's approval
+- Write the PRD → the self-review recorded
+- Hand off → writing-plans once the PRD is approved. **REQUIRED BACKGROUND:** You MUST understand writing-plans
 
 Complete them in order.
 

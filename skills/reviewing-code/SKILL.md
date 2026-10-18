@@ -11,14 +11,14 @@ Produce findings worth acting on — each one grounded in code you actually read
 
 Severity is a claim about this codebase, not about the diff: whether the flagged path is reachable, whether a test already documents the contract, whether a caller elsewhere depends on the behavior. A review that starts and ends with the diff cannot support that claim, so it inflates noise into Critical findings and downplays real ones. Reading the changed files together with their surroundings is where severity comes from.
 
-Create these TODOs verbatim before starting:
+Track these steps before starting — in whatever form the harness provides (a TODO tool, a project TODO file, or a plain action-item list). Each step names the artifact that proves it.
 
-- [ ] Understand intent → the PR description or context, read before the diff
-- [ ] Get the code → the branch under review, or why the switch failed
-- [ ] Read what the diff hides → each changed file read whole, plus its callers and tests
-- [ ] Review the five axes → correctness, readability, architecture, security, performance
-- [ ] Label every finding → axis, severity, and the file and line you read
-- [ ] Decide → the verdict, following from the severities
+- Understand intent → the PR description or context, read before the diff
+- Get the code → the branch under review, or why the switch failed
+- Read what the diff hides → each changed file read whole, plus its callers and tests
+- Review the five axes → correctness, readability, architecture, security, performance
+- Label every finding → axis, severity, and the file and line you read
+- Decide → the verdict, following from the severities
 
 ## The Loop
 

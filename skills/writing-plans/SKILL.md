@@ -7,13 +7,13 @@ Write agent-executable implementation plans, assuming zero codebase context.
 
 **Why the review comes first:** You read the plan you meant, not what is on the page. A fresh reviewer sees only what is written — and your executor is a fresh agent with zero context who turns every gap into a question or a blocking stop. Catch it in review, not mid-run.
 
-Create these TODOs verbatim before starting:
+Track these steps before starting — in whatever form the harness provides (a TODO tool, a project TODO file, or a plain action-item list). Each step names the artifact that proves it.
 
-- [ ] Extract ACs → build the coverage list in the plan
-- [ ] Write the plan to `<prefix>-plan.md` (2-3 key words, never `plan.md`)
-- [ ] Quiz the user on granularity, dependencies, HITL/AFK → approval
-- [ ] Dispatch a plan reviewer → write `## Review log` (findings + resolutions, or "reviewed, no findings")
-- [ ] Apply findings → hand off to executing-plans once the Review log exists. **REQUIRED BACKGROUND:** You MUST understand executing-plans
+- Extract ACs → build the coverage list in the plan
+- Write the plan to `<prefix>-plan.md` (2-3 key words, never `plan.md`)
+- Quiz the user on granularity, dependencies, HITL/AFK → approval
+- Dispatch a plan reviewer → write `## Review log` (findings + resolutions, or "reviewed, no findings")
+- Apply findings → hand off to executing-plans once the Review log exists. **REQUIRED BACKGROUND:** You MUST understand executing-plans
 
 <IMPORTANT>
 Every task must be self-contained: exact file paths, exact commands with expected outputs, and a clear definition of done. Every step is one atomic action; placeholder stubs (`[run command]`, `[add endpoint]`, ellipsis) are forbidden — each step runs verbatim from the plan.
