@@ -41,6 +41,6 @@ Issue descriptions should not contain specific file paths or code snippets — t
 End-to-end behavior description, not layer-by-layer implementation.
 
 **Acceptance criteria**:
-- [ ] Criterion 1
-- [ ] Criterion 2
+- Criterion 1
+- Criterion 2
 ```
