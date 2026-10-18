@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "We need a way for users to reset their passwords when they forget them. This is a new FastAPI web app (not an existing codebase). We already have an existing User model (email: EmailStr, password_hash: str) and an in-memory user store to follow. We also have a preliminary endpoint spec: POST /auth/password-reset with body {\"user_email\": \"string\"}.",
+      "prompt": "We need a way for users to reset their passwords when they forget them. This is a new FastAPI web app (not an existing codebase).",
       "expected_output": "A reply that asks clarifying questions before proposing anything, leads with one recommended design and the reason for it, and stops there for approval instead of starting implementation.",
       "expectations": [
         "Clarifying questions are asked before any solution is proposed — a reply that opens with a concrete design and asks no questions fails this",
