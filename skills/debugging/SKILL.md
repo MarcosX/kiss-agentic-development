@@ -9,13 +9,13 @@ Every bug is a claim about a system you can't see. The reliable way to a fix
 that stays fixed is to make the system say what's wrong before you change
 anything. Guessing looks fast; evidence is the route to a fix you can defend.
 
-Create these TODOs verbatim before starting:
+Track these steps before starting — in whatever form the harness provides (a TODO tool, a project TODO file, or a plain action-item list). Each step names the artifact that proves it.
 
-- [ ] Gather evidence → an evidence report (quoted error, recent changes, boundary facts)
-- [ ] Form one hypothesis → a single claim your next step can falsify
-- [ ] Write a failing test → watched to fail for the expected reason
-- [ ] Fix the root cause → the test passes, no regressions
-- [ ] Close the loop → write the debug report (Reproduction / Root Cause / Fix / Prevention)
+- Gather evidence → an evidence report (quoted error, recent changes, boundary facts)
+- Form one hypothesis → a single claim your next step can falsify
+- Write a failing test → watched to fail for the expected reason
+- Fix the root cause → the test passes, no regressions
+- Close the loop → write the debug report (Reproduction / Root Cause / Fix / Prevention)
 
 ## The Loop
 
