@@ -56,14 +56,13 @@ The workflow spawns an agent run per eval prompt, grades each against the expect
 
 Every session is gated by a [global using-skills instruction](instructions/using-skills.md) that forces the agent to find and invoke the right skill before doing anything else.
 
-From there the workflow follows a natural rhythm: `brainstorming` to explore and design, `writing-plans` to turn the design into categorized tasks (coding vs non-coding), `executing-plans` to dispatch each task to an isolated subagent, `practicing-tdd` which each subagent follows to implement with tests first, and `reviewing-code` to catch issues before merge.
+From there the workflow follows a natural rhythm: `writing-plans` to turn the design/spec into categorized tasks (coding vs non-coding), `executing-plans` to dispatch each task to an isolated subagent, `practicing-tdd` which each subagent follows to implement with tests first, and `reviewing-code` to catch issues before merge.
 
 When something breaks, `debugging` makes sure the agent finds the root cause before proposing a fix.
 
 ```mermaid
 flowchart TB
-    B[brainstorming] --> C[writing-plans]
-    C --> D[executing-plans]
+    C[writing-plans] --> D[executing-plans]
 
     subgraph "Per-task loop: dispatch, implement, review"
         direction TB
@@ -80,7 +79,6 @@ flowchart TB
 
 | Skill             | What it enforces                                                                                                           |
 | ----------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| `brainstorming`   | Design before implementation — explore, question, get approval                                                             |
 | `writing-plans`   | Executable plans with acceptance criteria per task                                                                         |
 | `executing-plans` | Isolated subagent tasks with spec and code review gates                                                                    |
 | `practicing-tdd`  | Test-first discipline — no code without a failing test                                                                     |
@@ -155,7 +153,7 @@ You can also confirm the domain skills are installed:
 
 ```bash
 ls <TARGET_PATH>/
-# Expected: brainstorming  debugging  executing-plans  practicing-tdd  reviewing-code  writing-plans
+# Expected: debugging  executing-plans  practicing-tdd  reviewing-code  writing-plans
 ```
 
 Where `<TARGET_PATH>` is your tool's global skills path from the manual install section. If you installed with `npx skills`, run `npx skills list -g` instead.

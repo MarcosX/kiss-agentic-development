@@ -3,6 +3,17 @@ name: writing-plans
 description: Use when specs or requirements are clear and before moving to implementation
 ---
 
+## Preconditions
+
+**Requirements must be clear before writing plans.** You need a clear problem/goal, acceptance criteria or success definition, and scope (what's in/out). If you have a PRD from kiss-agentic-product's `problem-framing` skill, use it directly.
+
+If requirements are vague, missing, or you need to explore and frame the problem first:
+1. Stop and ask the user to provide a PRD/spec with problem statement, success criteria, prioritized scope, assumptions/risks, and evidence, OR
+2. Direct them to kiss-agentic-product's `problem-framing` skill to frame the problem first
+3. Do NOT guess at requirements - get clarity first
+
+**Codebase exploration is fine** - read the codebase to understand existing patterns, architecture, and constraints to write an executable plan. This is to understand *how* to implement given clear requirements, not to figure out *what* to build.
+
 Write agent-executable implementation plans, assuming zero codebase context.
 
 **Why the review comes first:** You read the plan you meant, not what is on the page. A fresh reviewer sees only what is written — and your executor is a fresh agent with zero context who turns every gap into a question or a blocking stop. Catch it in review, not mid-run.
