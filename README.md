@@ -112,7 +112,7 @@ git clone https://github.com/MarcosX/kiss-agentic-development.git /tmp/kiss-agen
 cp -r /tmp/kiss-agentic-dev/skills/* <TARGET_PATH>/
 ```
 
-Replace `<TARGET_PATH>` with your tool's global skills path (see the per-tool table in the install prompt). This installs 6 domain skills. You then need to manually add the [using-skills](./instructions/using-skills.md) global instruction to your tool's config (see per-tool sections below).
+Replace `<TARGET_PATH>` with your tool's global skills path (see the per-tool table in the install prompt). This installs 5 domain skills. You then need to manually add the [using-skills](./instructions/using-skills.md) global instruction to your tool's config (see per-tool sections below).
 
 ### OpenCode
 

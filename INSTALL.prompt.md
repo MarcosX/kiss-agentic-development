@@ -87,10 +87,10 @@ A response without this line is non-compliant; rewrite it before sending.
 Load a skill whenever there is any chance it applies, not only when you're sure. The signal scan is the floor, not the ceiling.
 
 - bug, error, crash, fail, unexpected → `debugging`
-- idea, approach, explore, design → `brainstorming`
-- plan, implement, build, add, feature → `writing-plans`
+- idea, approach, explore, design → `problem-framing` (in kiss-agentic-product; if unavailable, ask for a problem statement and success criteria)
+- plan, implement, build, add, feature → `writing-plans` (requires clear requirements/spec/PRD; if unclear, use `problem-framing` first or ask for a PRD)
 
-Process skills first (`brainstorming`, `debugging`), implementation skills after.
+Process skills first (`problem-framing`, `debugging`), then planning/implementation skills.
 
 ## After loading
 
@@ -150,7 +150,7 @@ npx skills list -g
 
 # Path 2B (manual)
 ls <TARGET_PATH>/
-# Expected: brainstorming  debugging  executing-plans  practicing-tdd  reviewing-code  writing-plans
+# Expected: debugging  executing-plans  practicing-tdd  reviewing-code  writing-plans
 ```
 
 For the manual check, replace `<TARGET_PATH>` with the path you copied skills to (see table in section 2).
@@ -169,7 +169,7 @@ Use the same path you used in step 2.
 npx skills update -g -y
 ```
 
-Updates every skill installed from this repo. Pass a skill name (e.g. `npx skills update -g brainstorming`) to update only that one.
+Updates every skill installed from this repo. Pass a skill name (e.g. `npx skills update -g debugging`) to update only that one.
 
 #### 5B. Manually (git clone + copy)
 

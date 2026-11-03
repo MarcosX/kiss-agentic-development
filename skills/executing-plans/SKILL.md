@@ -21,7 +21,7 @@ Track these steps before starting — in whatever form the harness provides (a T
 
 # RULE
 
-If no plan is provided, use `brainstorming` before proceeding.
+If no plan is provided, use `writing-plans` when requirements are clear; if they are not, use kiss-agentic-product's `problem-framing` first.
 
 **Understand plan**: Load and review plan to identify questions, concerns and assumptions.
 If there are concerns, raise them and do not proceed. If the plan is clear, proceed with execution of each task.

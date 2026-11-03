@@ -18,10 +18,10 @@ A response without this line is non-compliant; rewrite it before sending.
 Load a skill whenever there is any chance it applies, not only when you're sure. The signal scan is the floor, not the ceiling.
 
 - bug, error, crash, fail, unexpected → `debugging`
-- plan, implement, build, add, feature, design → `writing-plans` (requires clear requirements/spec/PRD; if requirements are vague or missing, ask for a PRD/problem statement or use kiss-agentic-product's problem-framing first)
-- unclear idea needing problem framing → direct to kiss-agentic-product's `problem-framing` or ask for requirements
+- idea, approach, explore, design → `problem-framing` (in kiss-agentic-product; if unavailable, ask for a problem statement and success criteria)
+- plan, implement, build, add, feature → `writing-plans` (requires clear requirements/spec/PRD; if unclear, use `problem-framing` first or ask for a PRD)
 
-Process skills first (`debugging`), then planning/implementation skills.
+Process skills first (`problem-framing`, `debugging`), then planning/implementation skills.
 
 ## After loading
 
