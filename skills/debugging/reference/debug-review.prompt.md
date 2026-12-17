@@ -15,7 +15,7 @@ Review the artifact and report issues under these categories:
 
 **Boundary correctness**: a small fix that violates small-fix criteria (contract, API, schema, data migration, cross-service or product decision; more than 2 files or new behavior beyond the defect; no runtime confirmation) or a big fix that was implemented instead of handed off.
 
-**Terminal-state fit**: Fix section present for a no-change, inconclusive, or handoff artifact; missing Fix or after-evidence for a small fix; big-fix handoff artifact missing required fields (symptom/problem, reproduction procedure and before evidence, root-cause claim with evidence status, impact/scope, success criteria as observable runtime behavior, candidate ACs, constraints/risks/assumptions, out of scope, next step = writing-plans).
+**Terminal-state fit**: Fix section present for a no-change, inconclusive, or handoff artifact; missing Fix, after-evidence, or Regression guard record (command + result) for a small fix; big-fix handoff artifact missing required fields (symptom/problem, reproduction procedure and before evidence, root-cause claim with evidence status, impact/scope, success criteria as observable runtime behavior, candidate ACs, constraints/risks/assumptions, out of scope, next step = writing-plans).
 
 **Symptom suppression**: hardcoded value, deleted or skipped test, swallowed error, narrowed scope that hides the symptom, or any change that makes the symptom disappear without addressing the confirmed root cause.
 
