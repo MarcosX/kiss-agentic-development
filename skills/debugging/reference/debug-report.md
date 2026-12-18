@@ -1,6 +1,6 @@
 Primary proof is runtime evidence captured by the reproduction procedure. Test output, build, diff, type-check, and lint are not primary proof.
 
-## Investigation Report (no code change or inconclusive)
+## Investigation Report (no code change, inconclusive, or big-fix handoff)
 
 ### Symptom
 - **Expected**:
@@ -16,14 +16,21 @@ Primary proof is runtime evidence captured by the reproduction procedure. Test o
 - Claim -> result (confirmed / ruled out / inconclusive):
 
 ### Root Cause / Disposition
-- Confirmed cause, or why expected/external/inconclusive:
+- Cause + status (confirmed / suspected / inconclusive) + evidence, or why expected/external:
 
 ### Prevention / Monitoring
 - Test/guard to add:
 - Monitoring/signal:
 
 ### Next step
-- None, or handoff to writing-plans with `.opencode/plans/<issue>-investigation.md`.
+- None (no code change warranted), collect missing evidence (name what is missing; inconclusive), or handoff to writing-plans with this report as `.opencode/plans/<issue>-investigation.md` (big fix).
+
+### Big-fix handoff fields (add when handing off)
+- Impact/scope:
+- Success criteria (observable runtime behavior):
+- Candidate ACs:
+- Constraints / risks / assumptions:
+- Out of scope:
 
 ## Small-fix Debug Report (small fix applied)
 
@@ -53,4 +60,4 @@ Primary proof is runtime evidence captured by the reproduction procedure. Test o
 - Test/guard to add:
 - Monitoring/signal:
 
-For big fixes, do not write a Fix section or apply the fix; write an Investigation Report and create .opencode/plans/<issue>-investigation.md for writing-plans.
+For big fixes, do not write a Fix section or apply the fix; save this Investigation Report as `.opencode/plans/<issue>-investigation.md` for writing-plans.
