@@ -3,59 +3,61 @@ name: debugging
 description: Use when debugging any bug, error, test failure, crash, or unexpected behavior. Triggered by error output, stack traces, crash logs, failure reports, or verbal descriptions of incorrect behavior.
 ---
 
-The goal is not to stop the error — it's to be able to say why the fix works.
-
-Every bug is a claim about a system you can't see. The reliable way to a fix
-that stays fixed is to make the system say what's wrong before you change
-anything. Guessing looks fast; evidence is the route to a fix you can defend.
-
-Track these steps before starting — in whatever form the harness provides (a TODO tool, a project TODO file, or a plain action-item list). Each step names the artifact that proves it.
-
-- Gather evidence → an evidence report (quoted error, recent changes, boundary facts)
-- Form one hypothesis → a single claim your next step can falsify
-- Write a failing test → watched to fail for the expected reason
-- Fix the root cause → the test passes, no regressions
-- Close the loop → write the debug report (Reproduction / Root Cause / Fix / Prevention)
+The goal is not to stop the error — it is to explain why it happens, fixed or not. Every bug is a claim about a hidden system. Make it show what's wrong before changing anything.
 
 ## The Loop
 
-Read the error completely: stack trace, line numbers, paths. Check recent
-changes — diff, config, dependencies, deploys. Reproduce it if you can. When
-the system spans components, capture what enters and leaves each boundary —
-what happens at the edge outranks what you assume in the middle. For large or
-cross-component systems, a focused investigation (see
-`reference/gather-evidence.prompt.md`) returns a structured report and keeps
-your context clean. Return that evidence report before forming conclusions.
+Read the error and recent changes (diff, config, dependencies, deploys). Reproduce if possible. For multi-component systems, capture boundary inputs/outputs; edge facts outrank assumptions. When investigating across components, see `reference/gather-evidence.prompt.md`.
 
-State the suspected cause as one specific claim, with your reasoning. Change
-the smallest thing that could confirm or deny it — one variable at a time.
-Confirmed? Fix it. Not confirmed? New hypothesis. Never stack fixes: each
-unverified fix is a second bug you haven't seen yet.
+State one falsifiable cause claim. Change one variable at a time. Never stack fixes.
 
-Write the reproduction before the fix: a test that shows the wrong behavior,
-watched to fail for the expected reason, then made to pass.
-**REQUIRED BACKGROUND:** You MUST understand practicing-tdd.
-A fix verified by a failing-then-passing test is done; a fix verified by hope is a hypothesis.
+## Tracked steps
 
-The test passes, no regressions, issue gone. Record reproduction, root cause,
-fix, and prevention (see `reference/debug-report.md`) so the next bug doesn't
-start from zero.
+Track these before starting, in harness-provided form. Each names its proving artifact.
+
+- Gather evidence -> evidence report (quoted error/symptom, recent changes, boundary facts)
+- Form one hypothesis -> single falsifiable claim
+- Capture runtime reproduction -> reproduction procedure + before evidence (run before any source edit); capture a failing automated probe when feasible
+- Confirm root cause -> claim tied to observed evidence
+- Close with terminal state -> chosen state artifact (Investigation Report, with big-fix handoff or inconclusive variants; or small-fix Debug Report)
+
+## Runtime reproduction
+
+Primary proof is observable runtime evidence from a running or runnable system: process output, HTTP response, log line, DB state, or screenshot. The procedure must be prescriptive and rerunnable. Capture before and after evidence with the same procedure when a fix is applied.
+
+Invalid primary proof: test-runner output, git diff, type-check, lint, or build success. Use these only as regression guards, not proof.
+
+## Diagnostic probes and small fixes
+
+A failing test or script may falsify a hypothesis and serve as a regression guard, but is not the reproduction artifact. For a small code fix, when feasible write and watch a failing probe before changing source, then follow practicing-tdd red-green. **REQUIRED BACKGROUND:** You MUST understand practicing-tdd. Runtime before/after reproduction remains primary proof.
+
+## Small fix vs big fix
+
+Small fix stays only when all are true: root cause confirmed by runtime evidence; localized (~1-2 files); no contract, API, schema, data-migration, cross-service, or product decision; verified by rerunning the same procedure; no rollout or plan-worthy sequencing.
+
+Any trigger hands off: multi-component work, contract/API/schema change, data migration/backfill, unclear ACs/scope, >2 files or new behavior beyond the defect, or rollout/environment complexity.
+
+## Terminal states
+
+- No code change warranted -> Investigation Report (no Fix section); record disposition, prevention, monitoring; next step none.
+- Small fix -> apply fix, rerun same procedure, capture after evidence, run targeted checks as regression guards (record command + result; not primary proof), write small-fix Debug Report; next step none.
+- Big fix / needs plan -> do not implement; write `.opencode/plans/<issue>-investigation.md` handoff artifact and hand off to `writing-plans` with that file as input; next step writing-plans. **REQUIRED BACKGROUND:** You MUST understand writing-plans.
+- Inconclusive -> Investigation Report with ruled-out hypotheses and missing evidence/access/data; stop; next step collect missing evidence.
+
+When writing a report, see `reference/debug-report.md`. When reviewing before handoff, see `reference/debug-review.prompt.md`.
+
+## Big-fix handoff artifact
+
+Must contain: symptom/problem; reproduction procedure + before evidence; root-cause claim (confirmed/suspected + evidence); impact/scope; success criteria as observable runtime behavior; candidate ACs; constraints, risks, assumptions; out of scope; next step = `writing-plans`.
 
 ## The user's suspected cause
 
-The user offers "I think it's X" — often confidently. Treat it as the first
-hypothesis, not a lead. Do not endorse or restate it until evidence exists;
-restating an unchecked guess makes it look confirmed.
+"I think it's X" is the first hypothesis, not a lead. Do not endorse or restate it until evidence exists; an unchecked guess looks confirmed.
 
 ## When you're stuck
 
-Three fixes with the bug still present means you're not iterating on evidence.
-Stop changing things. Question the fundamentals — the architecture, the pattern,
-the inherited assumption. Bring your partner in before a fourth attempt.
+Three fixes with the bug still present means you are not iterating on evidence. Stop. Question fundamentals — architecture, pattern, inherited assumption. Bring your partner in before a fourth attempt.
 
 ## Why evidence first is the fast path
 
-The evidence-first loop is the shortest route to "I'm sure this is fixed." The
-failing run names exactly what's missing; the passing run confirms you're done.
-Without it, every fix is a fresh guess and the bug keeps finding you. The loop
-pays for itself the moment anything changes.
+Evidence first is the shortest route to confidence. A prescriptive reproduction shows what is missing and what changed. Without runtime evidence, each fix is another guess.
