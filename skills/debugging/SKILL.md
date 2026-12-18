@@ -13,17 +13,17 @@ State one falsifiable cause claim. Change one variable at a time. Never stack fi
 
 ## Tracked steps
 
-Track these before starting, in whatever form the harness provides. Each names the artifact that proves it.
+Track these before starting, in harness-provided form. Each names its proving artifact.
 
 - Gather evidence -> evidence report (quoted error/symptom, recent changes, boundary facts)
 - Form one hypothesis -> single falsifiable claim
 - Capture runtime reproduction -> reproduction procedure + before evidence (run before any source edit); capture a failing automated probe when feasible
 - Confirm root cause -> claim tied to observed evidence
-- Close with terminal state -> chosen state artifact (Investigation Report, small-fix Debug Report, big-fix handoff artifact, or inconclusive report)
+- Close with terminal state -> chosen state artifact (Investigation Report, small-fix Debug Report, big-fix handoff artifact, or inconclusive variant)
 
 ## Runtime reproduction
 
-Primary proof is observable runtime evidence from a running system: process output, HTTP response, log line, DB state, or screenshot. The procedure must be prescriptive and rerunnable. Capture before evidence, then after evidence with the same procedure when a fix is applied.
+Primary proof is observable runtime evidence from a running or runnable system: process output, HTTP response, log line, DB state, or screenshot. The procedure must be prescriptive and rerunnable. Capture before and after evidence with the same procedure when a fix is applied.
 
 Invalid primary proof: test-runner output, git diff, type-check, lint, or build success. Use these only as regression guards, not proof.
 
@@ -35,16 +35,16 @@ A failing test or script may falsify a hypothesis and serve as a regression guar
 
 Small fix stays only when all are true: root cause confirmed by runtime evidence; localized (~1-2 files); no contract, API, schema, data-migration, cross-service, or product decision; verified by rerunning the same procedure; no rollout or plan-worthy sequencing.
 
-Any trigger hands off: multi-component work, contract/API/schema change, data migration/backfill, unclear acceptance criteria/scope, >2 files or new behavior, or rollout/environment complexity.
+Any trigger hands off: multi-component work, contract/API/schema change, data migration/backfill, unclear ACs/scope, >2 files or new behavior, or rollout/environment complexity.
 
 ## Terminal states
 
 - No code change warranted -> Investigation Report (no Fix section); record disposition, prevention, monitoring; next step none.
 - Small fix -> apply fix, rerun same procedure and capture after evidence, run targeted checks for touched files as regression guards (record command + result; guards, not primary proof), write small-fix Debug Report; next step none.
-- Big fix / needs plan -> do not implement; write `.opencode/plans/<issue>-investigation.md` handoff artifact and hand off to `writing-plans`; next step writing-plans. **REQUIRED BACKGROUND:** writing-plans.
+- Big fix / needs plan -> do not implement; write `.opencode/plans/<issue>-investigation.md` handoff artifact and hand off to `writing-plans` with that file as input; next step writing-plans. **REQUIRED BACKGROUND:** writing-plans.
 - Inconclusive -> Investigation Report with ruled-out hypotheses and missing evidence/access/data; stop; next step collect missing evidence.
 
-For reports, see `reference/debug-report.md`. For review before handoff, see `reference/debug-review.prompt.md`.
+When writing a report, see `reference/debug-report.md`. When reviewing before handoff, see `reference/debug-review.prompt.md`.
 
 ## Big-fix handoff artifact
 
@@ -52,7 +52,7 @@ Must contain: symptom/problem; reproduction procedure + before evidence; root-ca
 
 ## The user's suspected cause
 
-"I think it's X" is the first hypothesis, not a lead. Do not endorse or restate it until evidence exists; restating an unchecked guess makes it look confirmed.
+"I think it's X" is the first hypothesis, not a lead. Do not endorse or restate it until evidence exists; an unchecked guess looks confirmed.
 
 ## When you're stuck
 
