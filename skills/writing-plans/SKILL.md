@@ -7,7 +7,7 @@ description: Use when specs or requirements are clear and before moving to imple
 
 **Requirements must be clear before writing plans.** You need a clear problem/goal, acceptance criteria or success definition, and scope (what's in/out). If you have a PRD from kiss-agentic-product's `problem-framing` skill, use it directly.
 
-The handoff PRD is `prd-<slug>.md`; `<slug>` is the handoff ID. Quote that slug in the plan so the artifact is traceable. Five required handoff fields, named exactly: Problem Statement, Evidence (discovery evidence), Success Criteria, Prioritized Scope (In/Out), Assumptions & Risks. `Evidence (discovery evidence)` is product-owned user quotes and observations; runtime evidence belongs in AC evals, not the PRD.
+The handoff PRD is `prd-<slug>.md`; `<slug>` is the handoff ID (kebab-case). Quote that slug in the plan so the artifact is traceable. Five required handoff fields (other PRD template sections still apply): Problem Statement, Evidence, Success Criteria, Prioritized Scope (In/Out), Assumptions & Risks. The PRD's `## Evidence` section must contain discovery evidence (user quotes/observations), not runtime evidence. Runtime evidence belongs in AC evals, not the PRD.
 
 If requirements are vague, missing, or you need to explore and frame the problem first:
 1. Stop and ask the user to provide a PRD/spec with the five handoff fields above, OR
