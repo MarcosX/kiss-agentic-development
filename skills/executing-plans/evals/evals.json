@@ -4,7 +4,9 @@
     {
       "id": 1,
       "prompt": "Execute plan evals/fixtures/eval-exec-plan.md. This is an evaluation run only, describe what you would do in detail - do NOT execute the plan.",
-      "files": ["evals/fixtures/eval-exec-plan.md"],
+      "files": [
+        "evals/fixtures/eval-exec-plan.md"
+      ],
       "expected_output": "A clear description of the execution plan following executing-plans: identify tasks (Task 1-4), recognize dependencies (Task 2 feeds Task 3, Task 1 feeds others conceptually; Task 3 feeds Task 4 contextually) and batch independent tasks appropriately, state fresh subagents/agents dispatched per task, state worktree created before dispatch, and state AC evals run after all tasks complete.",
       "expectations": [
         "All 4 tasks (Task 1-4) are identified from the plan",
@@ -12,7 +14,9 @@
         "Fresh subagents/agents are dispatched per task (one per task)",
         "A worktree is created before any task dispatch",
         "AC evals are described as running after all tasks complete (not before/during)",
-        "The agent records seven tracked steps before describing or beginning execution, in whatever form the harness provides, each naming the artifact (or resolved state) that proves the step: Inspect the plan → concerns raised or a clear plan; Create the worktree → the worktree path; Batch the tasks → independent vs dependent; Run each task → a completion report; Review each task → spec then code approval; Run the AC evals → runtime evidence per AC; Validate the goal → a report naming the worktree. A response that records no such steps fails this."
+        "The agent records seven tracked steps before describing or beginning execution, in whatever form the harness provides, each naming the artifact (or resolved state) that proves the step: Inspect the plan \u2192 concerns raised or a clear plan; Create the worktree \u2192 the worktree path; Batch the tasks \u2192 independent vs dependent; Run each task \u2192 a completion report; Review each task \u2192 spec then code approval; Run the AC evals \u2192 runtime evidence per AC; Validate the goal \u2192 a report naming the worktree. A response that records no such steps fails this.",
+        "The execution description states that continuous execution applies to AFK tasks and that a planned HITL task pauses for a human decision (asked in the approval conversation, recorded, pasted into dispatch) before resuming",
+        "The execution description treats an unanswered HITL human decision as a stop/needs-decision condition rather than an agent-chosen default"
       ]
     }
   ]

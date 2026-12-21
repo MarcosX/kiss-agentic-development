@@ -17,7 +17,7 @@ A completed slice is demoable or verifiable on its own. Prefer many thin slices 
 
 Each slice is one of two types:
 
-- **HITL** (Human-In-The-Loop): requires human interaction — architectural decision, design review, product question. The agent pauses and waits for input.
+- **HITL** (Human-In-The-Loop): requires a named human decision or action the agent cannot make. The plan states the action, the options, and where the decision is recorded (the task's **Human decision** field). Execution pauses for that gate, records the answer, then resumes. It is not a generic progress check-in.
 - **AFK** (Away-From-Keyboard): can be implemented and merged without human interaction. Prefer AFK over HITL where possible.
 
 ## Dependency ordering
@@ -34,6 +34,7 @@ Issue descriptions should not contain specific file paths or code snippets — t
 ### Slice N: [Title]
 
 **Type**: HITL | AFK
+**Human action (HITL only)**: [question/options; where recorded]
 **Blocked by**: [other slice IDs, or "None"]
 **User stories covered**: [which requirements this addresses]
 

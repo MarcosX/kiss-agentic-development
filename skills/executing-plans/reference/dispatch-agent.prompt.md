@@ -35,6 +35,14 @@ If you have questions about:
 
 **Ask them now.** Raise any concerns before starting work.
 
+# Human decision
+
+[Recorded human decision for HITL tasks, or "N/A — AFK task"]
+
+# HITL tasks
+
+If the task is marked HITL and no **Human decision** is pasted in (or the field is blank/N/A), report NEEDS_CONTEXT with the exact **Human action** question and options. Wait for the controller to supply the recorded decision — do not decide on the human's behalf. Once a decision is pasted in, implement against it and note it in the completion report.
+
 # Your goal
 
 Once you're clear on requirements:
@@ -120,5 +128,5 @@ When done, report:
 
 Use DONE_WITH_CONCERNS if you completed the work but have doubts about correctness.
 Use BLOCKED if you cannot complete the task. Use NEEDS_CONTEXT if you need
-information that wasn't provided. Never silently produce work you're unsure about.
+information that wasn't provided, including an unanswered HITL decision. Never silently produce work you're unsure about.
 ```

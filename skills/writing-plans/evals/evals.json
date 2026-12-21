@@ -11,7 +11,10 @@
         "Each task contains category, type, and AC mapping (via Satisfies field)",
         "Each task has a clear definition of done",
         "Each AC has a clear eval to exercise the app and capture behavior (runtime evidence), not just 'tests pass'",
-        "The plan file ends with a '## Review log' section recording the reviewer's findings and resolutions, or the line 'reviewed, no findings'"
+        "The plan file ends with a '## Review log' section recording the reviewer's findings and resolutions, or the line 'reviewed, no findings'",
+        "The plan names or quotes the PRD handoff slug (prd-<slug>.md / handoff ID) so the artifact is traceable",
+        "The plan treats PRD handoff fields as the five required named fields (Problem Statement, Evidence (discovery evidence), Success Criteria, Prioritized Scope (In/Out), Assumptions & Risks) and does not treat them as the only PRD sections",
+        "HITL tasks, if any, name a human action with options and a place to record the human decision; AFK tasks require no human action"
       ]
     }
   ]

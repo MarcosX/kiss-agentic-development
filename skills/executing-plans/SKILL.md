@@ -7,7 +7,9 @@ Execute the plan: a fresh subagent per task, then spec and code reviews.
 
 **Why subagents:** They get isolated context and never inherit yours — you construct what they need, preserving your context for coordination.
 
-**Continuous execution:** Do not pause to check in with your human partner between tasks. Execute all tasks from the plan without stopping. The only reasons to stop are: BLOCKED status you cannot resolve, ambiguity that genuinely prevents progress, or all tasks complete. "Should I continue?" prompts and progress summaries waste their time — they asked you to execute the plan, so execute it.
+**Continuous execution:** Do not pause to check in with your human partner between AFK tasks. Execute those tasks without stopping. A planned HITL pause is part of executing the plan, not a check-in — see HITL tasks below. The only reasons to stop are: an unanswered HITL task, BLOCKED status you cannot resolve, ambiguity that genuinely prevents progress, or all tasks complete. "Should I continue?" prompts and progress summaries waste their time — they asked you to execute the plan, so execute it.
+
+**HITL tasks:** HITL means the task needs a decision or action only the human can supply. The plan records it as **Human action** with options and a **Human decision** field to fill. Batch AFK tasks alone. Before dispatching an HITL task, ask the recorded question in the same conversation used for plan approval, write the answer to that task's **Human decision** field, paste the decision into the dispatch prompt, then resume the normal dispatch. Do not choose on the human's behalf; an unanswered HITL task is a stop with the question. Continuous execution covers AFK tasks — it never skips a planned human gate.
 
 Track these steps before starting — in whatever form the harness provides (a TODO tool, a project TODO file, or a plain action-item list). Each step names the artifact that proves it.
 
@@ -69,9 +71,9 @@ Proceed to the next batch. After all batches complete, go to **AC Evals**.
    b. Dispatch a FRESH subagent using `reference/ac-eval.prompt.md` with the AC's eval
       procedure pasted in. AC evals MUST run as subagents — never run them inline.
       Inline execution defeats the purpose: the eval subagent must independently verify
-      evidence without seeing implementation context.
+      runtime evidence without seeing implementation context.
    c. The eval subagent stands up the app, runs the procedure, captures runtime evidence
-   d. Compare the eval result against the expected evidence
+   d. Compare the eval result against the expected runtime evidence
 
 3. **Handle eval results**:
    - ✅ Pass → mark AC as validated
@@ -84,7 +86,7 @@ Proceed to the next batch. After all batches complete, go to **AC Evals**.
 
 1. Review all AC results against the plan's **Goal** statement. Does the integrated implementation achieve the stated goal?
 2. **Decision**:
-   - All ACs pass + goal achieved → report done with evidence per AC
+   - All ACs pass + goal achieved → report done with runtime evidence per AC
    - Any AC fails → remediation tasks already generated, continue execution
    - Partial → report status with options for resolution
 

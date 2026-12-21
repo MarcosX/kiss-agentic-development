@@ -9,21 +9,21 @@ Primary proof is runtime evidence captured by the reproduction procedure. Test o
 ### Reproduction Procedure
 - Exact commands/steps (prescriptive, rerunnable):
 
-### Evidence (before)
+### Runtime evidence (before)
 - Quoted runtime observation (command + stdout/stderr/log/response):
 
 ### Hypotheses considered
 - Claim -> result (confirmed / ruled out / inconclusive):
 
 ### Root Cause / Disposition
-- Cause + status (confirmed / suspected / inconclusive) + evidence, or why expected/external:
+- Cause + status (confirmed / suspected / inconclusive) + runtime evidence, or why expected/external:
 
 ### Prevention / Monitoring
 - Test/guard to add:
 - Monitoring/signal:
 
 ### Next step
-- None (no code change warranted), collect missing evidence (name what is missing; inconclusive), or handoff to writing-plans with this report as `.opencode/plans/<issue>-investigation.md` (big fix).
+- None (no code change warranted), collect missing runtime evidence (name what is missing; inconclusive), or handoff to writing-plans with this report as `.opencode/plans/<issue>-investigation.md` (big fix).
 
 ### Big-fix handoff fields (add when handing off)
 - Impact/scope:
@@ -41,7 +41,7 @@ Primary proof is runtime evidence captured by the reproduction procedure. Test o
 ### Reproduction Procedure
 - Exact commands/steps (same procedure used before and after):
 
-### Evidence (before)
+### Runtime evidence (before)
 - Quoted runtime observation showing the symptom:
 
 ### Root Cause
@@ -50,7 +50,7 @@ Primary proof is runtime evidence captured by the reproduction procedure. Test o
 ### Fix
 - What changed:
 
-### Evidence (after, same procedure)
+### Runtime evidence (after, same procedure)
 - Quoted runtime observation showing symptom is gone:
 
 ### Regression guard
