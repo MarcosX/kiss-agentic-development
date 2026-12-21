@@ -9,6 +9,16 @@ distinct, legitimate sense — that homonym is noted in its entry.
 
 ## Language
 
+### Evidence
+
+**Discovery evidence**:
+User quotes and observations supporting product insights and themes. Owned by kiss-agentic-product; used in PRDs and discovery artifacts, never as proof that code works.
+_Avoid_: evidence (bare, at cross-repo boundaries)
+
+**Runtime evidence**:
+Observable output from a running system — response body, log line, screenshot, DB state — used in AC evals and debugging to prove behavior. Owned by kiss-agentic-development. Test runner output, git diff, type-check, and lint are diagnostics, not runtime evidence.
+_Avoid_: evidence (bare, when the proof is runtime)
+
 ### What an eval measures
 
 **Skill value-add**:

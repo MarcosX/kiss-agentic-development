@@ -7,8 +7,10 @@ description: Use when specs or requirements are clear and before moving to imple
 
 **Requirements must be clear before writing plans.** You need a clear problem/goal, acceptance criteria or success definition, and scope (what's in/out). If you have a PRD from kiss-agentic-product's `problem-framing` skill, use it directly.
 
+The handoff PRD is `prd-<slug>.md`; `<slug>` is the handoff ID. Quote that slug in the plan so the artifact is traceable. Five required handoff fields, named exactly: Problem Statement, Evidence (discovery evidence), Success Criteria, Prioritized Scope (In/Out), Assumptions & Risks. `Evidence (discovery evidence)` is product-owned user quotes and observations; runtime evidence belongs in AC evals, not the PRD.
+
 If requirements are vague, missing, or you need to explore and frame the problem first:
-1. Stop and ask the user to provide a PRD/spec with problem statement, success criteria, prioritized scope, assumptions/risks, and evidence, OR
+1. Stop and ask the user to provide a PRD/spec with the five handoff fields above, OR
 2. Direct them to kiss-agentic-product's `problem-framing` skill to frame the problem first
 3. Do NOT guess at requirements - get clarity first
 
@@ -22,7 +24,7 @@ Track these steps before starting — in whatever form the harness provides (a T
 
 - Extract ACs → build the coverage list in the plan
 - Write the plan to `<prefix>-plan.md` (2-3 key words, never `plan.md`)
-- Quiz the user on granularity, dependencies, HITL/AFK → approval
+- Quiz the user on granularity, dependencies, HITL/AFK, and each HITL human action → approval
 - Dispatch a plan reviewer → write `## Review log` (findings + resolutions, or "reviewed, no findings")
 - Apply findings → hand off to executing-plans once the Review log exists. **REQUIRED BACKGROUND:** You MUST understand executing-plans
 
@@ -38,7 +40,7 @@ The template below guarantees every task is executor-runnable. Merge local ticke
 
 Reduce scope first: remove features not justified by design or requirements — YAGNI is an active filter.
 
-Slice vertically: thin end-to-end cuts through every layer (schema → API → logic → tests → UI), each demoable alone. Type each task HITL (needs human) or AFK (agent can do it alone), blockers first. Only load `reference/slicing-guide.md` for the full template and ordering edge cases.
+Slice vertically: thin end-to-end cuts through every layer (schema → API → logic → tests → UI), each demoable alone. Type each task HITL (needs a named human decision or action the agent cannot make) or AFK (the agent can finish it alone), blockers first. An HITL task names the human action, its options, and where the answer is recorded so execution can pause and resume; prefer AFK where possible. Only load `reference/slicing-guide.md` for the full template and ordering edge cases.
 
 Cover ACs: extract acceptance criteria from the design, prompt, or other sources, then map every AC to a task as you create it. An AC with no task is a gap; a task with no AC, scope creep.
 
@@ -66,6 +68,8 @@ Prove behavior, not just spec: tests and review cannot show the app works at run
 
 **Category:** Coding | Non-coding
 **Type:** HITL | AFK
+**Human action (HITL only):** [exact question and options for the human partner; record the answer on this task's **Human decision:** line]
+**Human decision (HITL only):** [blank in the plan; filled during execution]
 **Satisfies:** AC-1, AC-2
 
 **Files:**
@@ -137,9 +141,9 @@ Every coding AC gets an eval. Non-coding ACs get a lightweight verify. Evals run
 3. Exercise the behavior:
    [exact commands — API calls, UI navigation, CLI invocation]
 4. Assert expected outcome:
-   [what the evidence must show — response body, screenshot, log line, DB state]
+   [what the runtime evidence must show — response body, screenshot, log line, DB state]
 
-**Expected evidence:** [concrete description of what the eval will capture — e.g. "HTTP 200 response with JSON body matching schema, server log showing no errors"]
+**Expected runtime evidence:** [concrete description of what the eval will capture — e.g. "HTTP 200 response with JSON body matching schema, server log showing no errors"]
 
 **Dependencies:** [which ACs must be validated first, or "None" if standalone]
 
@@ -162,18 +166,18 @@ Evals are prescriptive — the plan specifies exact commands and assertions, not
 
 ## Plan Review
 
-Before finalizing, dispatch a subagent to review the plan with `reference/plan-review.prompt.md` for AC coverage gaps, ambiguous steps, incomplete specs, or HITL tasks missing human instructions. Apply fixes in the main session, then record them in `## Review log`; if the reviewer reports nothing, write `reviewed, no findings`.
+Before finalizing, dispatch a subagent to review the plan with `reference/plan-review.prompt.md` for AC coverage gaps, ambiguous steps, incomplete specs, or HITL tasks missing a human action, options, or decision location. Apply fixes in the main session, then record them in `## Review log`; if the reviewer reports nothing, write `reviewed, no findings`.
 
 ## Checklist
 
 - Every AC maps to a named task (via **Satisfies** field)
 - Each task has a **Satisfies** field referencing its ACs
-- Each task has a Category and Type
+- Each task has a Category and Type; HITL tasks also name the human action, options, and where the decision is recorded
 - Exact file paths always
 - Complete code (never "add code here") for Non-coding tasks, AC eval procedures, and exact contract values — coding implementation code is delegated to practicing-tdd. Fragile-exception tasks (DB migrations, external integrations, config affecting data/availability) may use literal steps instead of a contract.
 - Exact commands with expected output
 - Every task has a "Done when:" statement
-- Every coding AC has an eval with prescriptive steps and expected evidence
+- Every coding AC has an eval with prescriptive steps and expected runtime evidence
 - Every non-coding AC has a lightweight verify step
-- No eval relies on test output, git diff, type-check, or lint as evidence
+- No eval relies on test output, git diff, type-check, or lint as runtime evidence
 - The plan ends with a `## Review log` — findings and resolutions, or "reviewed, no findings"

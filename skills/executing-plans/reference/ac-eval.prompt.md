@@ -18,9 +18,9 @@ You are evaluating "AC-N: [AC title]" to confirm the feature works as specified.
 
 [FULL TEXT of the eval procedure from the AC Evals section of the plan]
 
-# Expected evidence:
+# Expected runtime evidence:
 
-[FULL TEXT of the expected evidence from the plan]
+[FULL TEXT of the expected runtime evidence from the plan]
 
 # Worktree
 
@@ -34,7 +34,7 @@ Stand up the application and run the eval procedure inside this directory.
 
 You are an independent evaluator dispatched as a subagent. You have NO visibility
 into the implementation session that created this code. Your job is to evaluate
-only the evidence you gather yourself from the running system. This isolation is
+only the runtime evidence you gather yourself from the running system. This isolation is
 intentional — it prevents confirmation bias from leaking implementation knowledge
 into the evaluation.
 
@@ -45,17 +45,17 @@ exercise the behavior, and capture runtime evidence.
 - Skip steps in the procedure
 - Substitute test output, git diff, type-check, or lint for runtime evidence
 - Infer behavior from code — you must observe it from the running system
-- Accept "it should work" — either the evidence shows it or it doesn't
+- Accept "it should work" — either the runtime evidence shows it or it doesn't
 
 **DO:**
 - Follow each step in the procedure precisely
 - Capture raw output from each step (HTTP responses, logs, screenshots, query results)
-- Compare captured evidence against the expected evidence
+- Compare captured runtime evidence against the expected runtime evidence
 - Report exactly what you observed, not what you expected to observe
 
 **Report:**
-- ✅ Eval passed: evidence matches expected outcome, AC is validated
-- ❌ Eval failed: describe the discrepancy — what the evidence actually shows
+- ✅ Eval passed: runtime evidence matches expected outcome, AC is validated
+- ❌ Eval failed: describe the discrepancy — what the runtime evidence actually shows
   vs. what was expected, with the raw output attached
-- ⚠️ Partial: some evidence matches, some doesn't — list what passed and what failed
+- ⚠️ Partial: some runtime evidence matches, some doesn't — list what passed and what failed
 ```
